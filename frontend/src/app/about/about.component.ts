@@ -4,7 +4,7 @@
  */
 
 import { Component, type OnInit, inject, ChangeDetectionStrategy } from '@angular/core'
-import { DomSanitizer } from '@angular/platform-browser'
+import { DomSanitizer, SecurityContext } from '@angular/platform-browser'
 import { ConfigurationService } from '../Services/configuration.service'
 import { FeedbackService } from '../Services/feedback.service'
 import { Gallery, type GalleryRef, GalleryComponent, GalleryImageDef } from 'ng-gallery'
@@ -115,11 +115,8 @@ export class AboutComponent implements OnInit {
         for (let i = 0; i < feedbacks.length; i++) {
 
           feedbacks[i].comment = `<figcaption><p class="feedback-comment">${
-            feedbacks[i].comment
+            this.sanitizer.sanitize(SecurityContext.HTML, feedbacks[i].comment)
           }</p><div class="feedback-stars">(${this.stars[feedbacks[i].rating]})</div></figcaption>`
-          feedbacks[i].comment = this.sanitizer.bypassSecurityTrustHtml(
-            feedbacks[i].comment
-          )
 
           this.galleryRef.addImage({
             src: this.images[i % this.images.length],
